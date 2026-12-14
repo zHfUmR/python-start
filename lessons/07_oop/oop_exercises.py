@@ -1,6 +1,17 @@
 """07_oop 练习。
 
 运行：uv run pytest lessons/07_oop/
+
+【缩进提示】（本模块重点）
+- 类体缩进 4：类属性、方法 def、@property 装饰器都对到这一层。
+- 方法体再缩进 4（共 8）：self.xxx、return、raise 写在这一层。
+- @property 写在 def 正上方、与 def 同列（4 空格），不能缩进进方法体。
+- 类装饰器（如 @dataclass）写在 class 正上方、顶格。
+- 示例（最左侧是第 0 列）：
+
+class Foo:              # 顶格
+    def bar(self):      # 4 空格（类体）
+        return 1        # 8 空格（方法体）
 """
 
 from dataclasses import dataclass
@@ -11,6 +22,7 @@ class BankAccount:
 
     def __init__(self, owner: str, balance: float = 0) -> None:
         """保存 self.owner 和 self.balance。"""
+        # 方法体缩进 8（类体 4 + 方法体再 4）：self.owner / self.balance 都写在这一层
         raise NotImplementedError("请实现 BankAccount.__init__")
 
     def deposit(self, amount: float) -> float:
@@ -32,6 +44,7 @@ class StudentScore:
     @property
     def passed(self) -> bool:
         """分数 >= 60 返回 True。"""
+        # @property 与 def passed 缩进 4；return 缩进 8（方法体）
         raise NotImplementedError("请实现 StudentScore.passed")
 
 

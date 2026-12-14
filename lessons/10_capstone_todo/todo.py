@@ -5,6 +5,14 @@
 
 运行：uv run python lessons/10_capstone_todo/todo.py --help
 验收：uv run pytest lessons/10_capstone_todo/
+
+【缩进提示】
+- 你只改上面 6 个函数：函数体统一缩进 4 个空格（和已有的 raise 同列）。
+- 下面 build_parser() / main() 的缩进已经写好，不要动：
+  * elif 与上面的 if 对齐；
+  * if 下面的语句多缩进 4；
+  * main() 的 done/remove 分支里：if 缩进 8，它下面的语句缩进 12，else 与 if 对齐。
+- if __name__ == "__main__": 顶格，下面缩进 4。
 """
 
 import argparse
@@ -77,6 +85,7 @@ def main(argv: list[str] | None = None) -> int:
     elif args.command == "list":
         print(format_todos(todos))
     elif args.command == "done":
+        # 这个 if 在 elif 块里：if 缩进 8，它下面的语句缩进 12；else 与 if 对齐（也是 8）
         if complete_todo(todos, args.index):
             save_todos(args.file, todos)
             print(f"已完成第 {args.index} 条")
@@ -93,5 +102,6 @@ def main(argv: list[str] | None = None) -> int:
     return 0
 
 
+# 顶格判断：只有直接运行本文件时才执行 main()
 if __name__ == "__main__":
     sys.exit(main())

@@ -1,6 +1,11 @@
 """09_stdlib_tools 练习。
 
 运行：uv run pytest lessons/09_stdlib_tools/
+
+【缩进提示】
+- 函数体缩进 4；return 与其他语句对齐。
+- 需要遍历时：for 缩进 4，循环体缩进 8；循环里的 if 缩进 8，if 里的语句缩进 12。
+- 表达式太长时可用括号换行；括号内排版不影响语法层级。
 """
 
 
@@ -16,6 +21,7 @@ def top_words(text: str, n: int) -> list[tuple[str, int]]:
 
 def group_by_first_letter(words: list[str]) -> dict[str, list[str]]:
     """按首字母分组：["apple", "avocado", "banana"] -> {"a": [...], "b": [...]}。"""
+    # 用循环时：for 缩进 4，循环体 8；循环里的 if 再缩进到 12
     raise NotImplementedError("请实现 group_by_first_letter")
 
 

@@ -1,11 +1,23 @@
 """02_types_strings 练习。
 
 运行：uv run pytest lessons/02_types_strings/
+
+【缩进提示】
+- 函数体缩进 4 个空格；return 和赋值语句必须左边缘对齐。
+- 如果函数里写 for / if，每进入一个代码块再多缩进 4 个空格。
+- 减少缩进 = 退出代码块；用空格，不要用 Tab。
+- 示例（最左侧是第 0 列）：
+
+def demo(items):        # 顶格
+    for item in items:  # 4 空格（函数体）
+        if item:        # 8 空格（for 的循环体）
+            print(item) # 12 空格（if 块）
 """
 
 
 def count_vowels(text: str) -> int:
     """统计元音字母 a/e/i/o/u 的个数（不区分大小写）。"""
+    # 需要用循环时：for 写在这一层（4 空格），循环体里的语句再缩进到 8 空格
     raise NotImplementedError("请实现 count_vowels")
 
 
